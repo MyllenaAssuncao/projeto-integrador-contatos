@@ -19,10 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-/**
- * Cliente de linha de comando para consultar contatos no servidor.
- * Uso: java Cliente [endereço] [porta]   (padrão: localhost 5000)
- */
+
 public class Cliente {
 
     private static final int TEMPO_RESPOSTA_MS = 10_000;
@@ -124,7 +121,6 @@ public class Cliente {
     // Comunicação
     // ------------------------------------------------------------------
 
-    /** Envia um pedido e devolve as linhas recebidas até a linha FIM. */
     private static List<String> consultar(String pedido, BufferedReader entrada,
                                           PrintWriter saida) throws IOException {
         saida.println(pedido);

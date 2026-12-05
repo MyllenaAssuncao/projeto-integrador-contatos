@@ -21,14 +21,6 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/**
- * Servidor de consulta de contatos.
- *
- * Protocolo (texto, uma mensagem por linha):
- *   Cliente envia:  SETORES | SETOR;nome | NOME;texto | SAIR
- *   Servidor envia: linhas de dados (SETOR;x ou CONTATO;nome;setor;ramal;email)
- *                   ou ERRO;mensagem, sempre terminando com a linha FIM.
- */
 public class Servidor {
 
     private static final int MAX_CLIENTES_SIMULTANEOS = 20;
@@ -78,7 +70,6 @@ public class Servidor {
         }
     }
 
-    /** Lê o arquivo contatos.csv (formato: Nome;Setor;Ramal;Email). */
     private static List<Contato> carregarContatos() throws IOException {
         Path arquivo = Config.arquivo("contatos.csv");
         if (!Files.exists(arquivo)) {
@@ -194,7 +185,6 @@ public class Servidor {
         }
     }
 
-    /** Ignora maiúsculas/minúsculas e acentos: "joao" encontra "João". */
     private static String normalizar(String texto) {
         return Normalizer.normalize(texto, Normalizer.Form.NFD)
                 .replaceAll("\\p{M}", "")

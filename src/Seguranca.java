@@ -8,20 +8,8 @@ import java.nio.file.Path;
 import java.security.GeneralSecurityException;
 import java.security.KeyStore;
 
-/**
- * Proteção da comunicação com TLS (biblioteca JSSE, já incluída no Java).
- *
- *  - O SERVIDOR usa o arquivo certs/servidor.p12 (chave privada + certificado).
- *  - O CLIENTE usa o arquivo certs/truststore.p12, que guarda somente o
- *    certificado do servidor. Se o servidor apresentar outro certificado,
- *    o cliente recusa a conexão.
- *
- * Tudo é carregado aqui, no código, então não é preciso passar opções
- * -Djavax.net.ssl... na linha de comando.
- */
 public final class Seguranca {
 
-    /** Versões de TLS aceitas. Versões antigas e inseguras ficam desligadas. */
     public static final String[] PROTOCOLOS = {"TLSv1.3", "TLSv1.2"};
 
     private Seguranca() { }
